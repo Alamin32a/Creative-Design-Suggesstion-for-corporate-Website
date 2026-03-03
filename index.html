@@ -1,0 +1,602 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss SAP Cloud Partner | Digital Transformation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#10385B',
+                            orange: '#F7941D',
+                            light: '#F3F4F6',
+                            dark: '#0B2640'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                        'career-pattern': "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(90deg, #10385B 0%, rgba(16, 56, 91, 0.8) 50%, rgba(16, 56, 91, 0.3) 100%);
+        }
+
+        .floating-shape {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .card-zoom:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        /* Accordion Styles */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.active {
+            max-height: 200px; /* Adjust based on content */
+            opacity: 1;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 500px; /* Large enough to fit content */
+            opacity: 1;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- 1. HEADER SECTION -->
+    <header class="fixed w-full z-50 transition-all duration-300 bg-brand-blue/95 backdrop-blur-md shadow-lg py-4" id="main-header">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-orange rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <span class="text-white font-bold text-2xl tracking-tight">Swiss<span class="text-brand-orange">Cloud</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-8 text-white font-medium">
+                <a href="#services" class="hover:text-brand-orange transition-colors">Services</a>
+                <a href="#products" class="hover:text-brand-orange transition-colors">Products</a>
+                <a href="#industries" class="hover:text-brand-orange transition-colors">Industries</a>
+                <a href="#about" class="hover:text-brand-orange transition-colors">About Us</a>
+                <a href="#contact" class="bg-brand-orange hover:bg-white hover:text-brand-blue text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300 shadow-md hover:shadow-xl">
+                    Contact Us
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-white text-2xl" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div class="lg:hidden hidden bg-brand-blue border-t border-white/10 absolute w-full" id="mobile-menu">
+            <div class="flex flex-col p-6 gap-4 text-white font-medium">
+                <a href="#services" class="block py-2 border-b border-white/10">Services</a>
+                <a href="#products" class="block py-2 border-b border-white/10">Products</a>
+                <a href="#industries" class="block py-2 border-b border-white/10">Industries</a>
+                <a href="#about" class="block py-2 border-b border-white/10">About Us</a>
+                <a href="#contact" class="block py-2 text-brand-orange font-bold">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative h-screen min-h-[700px] flex items-center pt-20 bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 hero-gradient"></div>
+        
+        <!-- Floating Geometric Shape -->
+        <div class="absolute top-1/4 right-10 lg:right-[15%] w-64 h-64 opacity-20 floating-shape z-0 hidden md:block">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="none" stroke="#F7941D" stroke-width="2" d="M45.7,-76.3C58.9,-69.3,69.1,-55.6,76.3,-41.2C83.5,-26.8,87.7,-11.7,85.8,2.9C83.9,17.5,75.9,31.6,65.8,43.3C55.7,55,43.5,64.3,30.4,70.6C17.3,76.9,3.3,80.2,-10.1,78.8C-23.5,77.4,-36.3,71.3,-48.2,62.5C-60.1,53.7,-71.1,42.2,-77.3,28.4C-83.5,14.6,-84.9,-1.5,-80.3,-15.6C-75.7,-29.7,-65.1,-41.8,-53.4,-50.4C-41.7,-59,-28.9,-64.1,-16.4,-68.8C-3.9,-73.5,8.3,-77.8,20.5,-76.3L32.5,-83.3Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="max-w-2xl text-white reveal active">
+                <div class="inline-block bg-white/10 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-semibold tracking-wide mb-6 border border-white/20">
+                    SAP Gold Partner Switzerland
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-6">
+                    Your SAP Cloud <br>
+                    <span class="text-brand-orange">Transformation</span> Partner
+                </h1>
+                <p class="text-xl text-gray-200 mb-8 font-light max-w-lg">
+                    Driving innovation and digital excellence for ambitious companies ready to scale with Swiss precision.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#services" class="bg-brand-orange hover:bg-white hover:text-brand-blue text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-brand-orange/50 text-center">
+                        Discover Our Services
+                    </a>
+                    <a href="#contact" class="border-2 border-white hover:bg-white hover:text-brand-blue text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 text-center">
+                        Talk to an Expert
+                    </a>
+                </div>
+            </div>
+            <!-- Right side empty for layout balance or could hold a 3D element -->
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- 3. TRUST SECTION -->
+    <section class="py-12 bg-gray-50 border-b border-gray-200">
+        <div class="container mx-auto px-6 text-center reveal">
+            <p class="text-gray-500 font-medium mb-8 uppercase tracking-widest text-sm">Trusted by leading Swiss companies</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Placeholders for Logos -->
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-400"><i class="fa-brands fa-aws"></i> SwissTech</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-400"><i class="fa-brands fa-google"></i> AlpineGroup</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-400"><i class="fa-brands fa-microsoft"></i> HelvetiaInd</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-400"><i class="fa-brands fa-apple"></i> ZurichLogistics</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT SECTION -->
+    <section id="about" class="py-20 lg:py-28 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-orange/20 rounded-full z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern Office" class="relative z-10 rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-brand-blue/10 rounded-full z-0 blur-xl"></div>
+                </div>
+                
+                <div class="reveal">
+                    <h2 class="text-brand-orange font-bold uppercase tracking-wider text-sm mb-2">About Us</h2>
+                    <h3 class="text-4xl font-bold text-brand-blue mb-6">Driving Innovation & Digital Excellence</h3>
+                    <div class="w-16 h-1 bg-brand-orange mb-8"></div>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        As a leading SAP Cloud Partner, we don't just implement software; we transform businesses. Our customized SAP services and solutions are your key to successful digital transformation. We combine Swiss reliability with agile methodologies to deliver results that matter.
+                    </p>
+                    
+                    <a href="#" class="text-brand-blue font-bold border-b-2 border-brand-orange pb-1 hover:text-brand-orange transition-colors">
+                        More About Us <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INDUSTRIES GRID -->
+    <section id="industries" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-4xl font-bold text-brand-blue mb-4">Our Industries</h2>
+                <p class="text-gray-600">Tailored solutions for specific sector challenges.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg card-zoom reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/70 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Manufacturing</h3>
+                        <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Optimizing production lines with SAP S/4HANA.</p>
+                        <button class="text-brand-orange font-bold text-sm uppercase tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">View Industry <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg card-zoom reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/70 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Professional Services</h3>
+                        <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Streamlining project management and billing.</p>
+                        <button class="text-brand-orange font-bold text-sm uppercase tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">View Industry <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg card-zoom reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/70 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Life Science</h3>
+                        <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Compliance and supply chain transparency.</p>
+                        <button class="text-brand-orange font-bold text-sm uppercase tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">View Industry <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg card-zoom reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/70 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Wholesale</h3>
+                        <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Inventory management and distribution.</p>
+                        <button class="text-brand-orange font-bold text-sm uppercase tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">View Industry <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg card-zoom reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/70 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Utilities</h3>
+                        <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Smart grid solutions and asset management.</p>
+                        <button class="text-brand-orange font-bold text-sm uppercase tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">View Industry <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group relative h-96 rounded-2xl overflow-hidden shadow-lg card-zoom reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/70 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Public Services</h3>
+                        <p class="text-gray-300 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Efficient citizen services and budgeting.</p>
+                        <button class="text-brand-orange font-bold text-sm uppercase tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">View Industry <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PRODUCTS ACCORDION -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-4xl font-bold text-brand-blue mb-4">A Selection of Our Products</h2>
+                <p class="text-gray-600">Explore our core SAP solutions.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Accordion Item 1 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow accordion-item reveal">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none bg-gray-50 hover:bg-gray-100 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-brand-blue">SAP Cloud ERP</span>
+                        <i class="fa-solid fa-plus accordion-icon text-brand-orange text-xl"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="p-6 pt-0 text-gray-600 border-t border-gray-100">
+                            <p class="mb-4">The comprehensive suite for managing your entire business in the cloud. Streamline processes and gain real-time insights.</p>
+                            <a href="#" class="text-brand-orange font-semibold hover:underline">Learn more <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 2 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow accordion-item reveal">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none bg-gray-50 hover:bg-gray-100 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-brand-blue">SAP Business Technology Platform</span>
+                        <i class="fa-solid fa-plus accordion-icon text-brand-orange text-xl"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="p-6 pt-0 text-gray-600 border-t border-gray-100">
+                            <p class="mb-4">Unify data, analytics, and application development in one environment. The foundation for intelligent enterprise.</p>
+                            <a href="#" class="text-brand-orange font-semibold hover:underline">Learn more <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 3 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow accordion-item reveal">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none bg-gray-50 hover:bg-gray-100 transition-colors" onclick="toggleAccordion(this)">
+                        <span class="text-xl font-bold text-brand-blue">Business Process Optimization</span>
+                        <i class="fa-solid fa-plus accordion-icon text-brand-orange text-xl"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="p-6 pt-0 text-gray-600 border-t border-gray-100">
+                            <p class="mb-4">Analyze and improve your workflows to reduce costs and increase efficiency before migration.</p>
+                            <a href="#" class="text-brand-orange font-semibold hover:underline">Learn more <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CAREER SECTION -->
+    <section class="py-24 bg-career-pattern bg-cover bg-center bg-fixed relative">
+        <div class="absolute inset-0 bg-brand-blue/80"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center reveal">
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Interested in becoming part of our team?</h2>
+            <p class="text-xl text-gray-200 max-w-2xl mx-auto mb-10 font-light">
+                Join a team of innovators and problem solvers. We offer a dynamic work environment, continuous learning opportunities, and the chance to work on cutting-edge SAP projects.
+            </p>
+            <a href="#" class="bg-brand-orange hover:bg-white hover:text-brand-blue text-white px-10 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-brand-orange/50 inline-block">
+                Find Your Job
+            </a>
+        </div>
+    </section>
+
+    <!-- 8. CASE STUDIES -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl font-bold text-brand-blue mb-2">Over 200 Customers Trust Us</h2>
+                    <div class="w-16 h-1 bg-brand-orange"></div>
+                </div>
+                <a href="#" class="hidden md:block text-brand-blue font-semibold hover:text-brand-orange transition-colors mt-4 md:mt-0">View all cases <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="group reveal cursor-pointer">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-md relative">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-brand-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-2">Swiss Pharma Giant</h3>
+                    <p class="text-gray-600 text-sm line-clamp-3">Reduced supply chain costs by 25% through a custom SAP S/4HANA implementation.</p>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="group reveal cursor-pointer">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-md relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-brand-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-2">Alpine Logistics</h3>
+                    <p class="text-gray-600 text-sm line-clamp-3">Streamlined fleet management and automated invoicing for a leading logistics provider.</p>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="group reveal cursor-pointer">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-md relative">
+                        <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-brand-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-2">Zurich Financial</h3>
+                    <p class="text-gray-600 text-sm line-clamp-3">Implemented SAP SuccessFactors to manage HR processes for 5,000+ employees.</p>
+                </div>
+            </div>
+             <div class="mt-8 text-center md:hidden">
+                <a href="#" class="text-brand-blue font-semibold hover:text-brand-orange transition-colors">View all cases <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. BLOG / INSIGHTS -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-brand-blue mb-12 text-center reveal">Everything You Need to Know</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Blog 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 reveal">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-brand-orange/10 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Cloud</span>
+                        <h3 class="text-xl font-bold text-brand-blue mt-3 mb-2 hover:text-brand-orange cursor-pointer transition-colors">Why migrate to SAP S/4HANA now?</h3>
+                        <p class="text-gray-600 text-sm mb-4">The deadline is approaching. Here are the key benefits of making the switch early.</p>
+                        <a href="#" class="text-brand-blue font-semibold text-sm hover:underline">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 reveal">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-brand-orange/10 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Strategy</span>
+                        <h3 class="text-xl font-bold text-brand-blue mt-3 mb-2 hover:text-brand-orange cursor-pointer transition-colors">Digital Transformation Roadmap</h3>
+                        <p class="text-gray-600 text-sm mb-4">A step-by-step guide to planning your digital journey without disrupting operations.</p>
+                        <a href="#" class="text-brand-blue font-semibold text-sm hover:underline">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 reveal">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-brand-orange/10 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">AI & ML</span>
+                        <h3 class="text-xl font-bold text-brand-blue mt-3 mb-2 hover:text-brand-orange cursor-pointer transition-colors">AI in SAP: The Future is Here</h3>
+                        <p class="text-gray-600 text-sm mb-4">How artificial intelligence is automating mundane tasks and unlocking new insights.</p>
+                        <a href="#" class="text-brand-blue font-semibold text-sm hover:underline">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FINAL CTA -->
+    
+
+    <!-- 11. FOOTER -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10 border-t-4 border-brand-orange">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-brand-orange rounded flex items-center justify-center text-white font-bold text-lg">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <span class="text-white font-bold text-xl tracking-tight">Swiss<span class="text-brand-orange">Cloud</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Your trusted partner for SAP Cloud solutions and digital transformation in Switzerland and beyond.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange transition-colors"><i class="fa-brands fa-xing"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Services</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">SAP Implementation</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">Cloud Migration</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">Managed Services</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">Custom Development</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">Training & Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-brand-orange"></i>
+                            <span>Bahnhofstrasse 10<br>8001 Zurich, Switzerland</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-orange"></i>
+                            <span>+41 44 123 45 67</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-orange"></i>
+                            <span>hello@swisscloud.ch</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Language</h4>
+                    <div class="flex gap-2 mb-6">
+                        <button class="px-3 py-1 bg-white/10 rounded text-sm hover:bg-brand-orange transition-colors">DE</button>
+                        <button class="px-3 py-1 bg-white/10 rounded text-sm hover:bg-brand-orange transition-colors">EN</button>
+                        <button class="px-3 py-1 bg-white/10 rounded text-sm hover:bg-brand-orange transition-colors">FR</button>
+                    </div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Email address" class="bg-white/10 border-none outline-none text-white px-4 py-2 rounded-l w-full focus:ring-1 focus:ring-brand-orange">
+                        <button class="bg-brand-orange px-4 py-2 rounded-r hover:bg-white hover:text-brand-blue transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 SwissCloud AG. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Imprint</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Accordion Logic
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const content = button.nextElementSibling;
+            
+            // Close other items (optional - for accordion behavior vs collapsible)
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('open');
+                    otherItem.querySelector('.accordion-content').classList.remove('active');
+                }
+            });
+
+            // Toggle current
+            item.classList.toggle('open');
+            content.classList.toggle('active');
+        }
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
